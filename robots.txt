@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jbpropertyguide.com/sitemap.xml

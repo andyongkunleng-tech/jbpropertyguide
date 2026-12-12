@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>try{var l=localStorage.getItem('jbpg-lang');if(l==='zh'||(!l&&/^zh/i.test(navigator.language||''))){location.replace('/zh'+location.pathname+location.search+location.hash)}}catch(e){}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>JB Home Loan Calculator: DSR, Eligibility &amp; Monthly Instalment | JB Property Guide</title>
+<link href="https://jbpropertyguide.com/tools/loan-calculator/" rel="canonical"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="website" property="og:type"/>
+<meta content="Free JB Home Loan Calculator" property="og:title"/>
+<meta content="How much can you borrow, your DSR and monthly instalment, in one minute." property="og:description"/>
+<meta content="https://jbpropertyguide.com/tools/loan-calculator/" property="og:url"/>
+<meta content="https://jbpropertyguide.com/assets/img/8d35e184a35efd1295bc1a36cf7bc1fb.jpg" property="og:image"/>
+<meta content="Free JB home loan calculator: how much can I borrow, DSR check and monthly instalment." name="description"/>
+<meta content="JB Home Loan Calculator" property="og:title"/>
+<meta content="1 分钟算出：我能贷多少、DSR 过不过、每月供多少。Free tool by Andy 老王, PropNex JB." property="og:description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE work: a money tool for home buyers, calm and exact
+   IDEA a bank's loan pre-assessment slip, in Andy's navy-and-gold brand
+   PICTURE the live result drawn large, with a bar splitting monthly income into debts, new instalment and what is left
+   COLOUR navy ground for the result, white working paper, gold accent, green/amber/red only for the DSR verdict
+   TYPE Noto Serif SC display + Noto Sans SC text
+   LAYOUT laptop: inputs left, result panel right; phone: title, result, inputs, with a slim sticky result bar */
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F3,#0B1420);--card:light-dark(#FFFFFF,#132033);--ink:light-dark(#0B3B2C,#E9EDF2);--mute:light-dark(#4A5B53,#A9B4C2);--line:light-dark(#E4E1DA,#26364A);--navy:#0B3B2C;--gold:#C9A96E;--gold2:light-dark(#7D6238,#E3CFA6);--ok:#2E9E6A;--warn:#D9902B;--bad:#D2483C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans SC',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="/assets/share.css?v=70b96954" rel="stylesheet"/>
+<link href="https://jbpropertyguide.com/tools/loan-calculator/" hreflang="en" rel="alternate"/><link href="https://jbpropertyguide.com/zh/tools/loan-calculator/" hreflang="zh-Hans" rel="alternate"/><link href="https://jbpropertyguide.com/tools/loan-calculator/" hreflang="x-default" rel="alternate"/></head>
+<body class="">
+<style>
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-block:12px}
+.brand b{font-family:'Noto Serif SC',serif;font-size:18px;display:block}
+.brand span{font-size:13px;color:#C6D6CE}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#25D366;color:#0B2A16;font-weight:700;text-decoration:none;font-size:15px}
+.hd{padding-block:26px 14px}
+.hd h1{font-family:'Noto Serif SC',serif;font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.hd h1 small{display:block;font-size:.5em;font-weight:600;color:var(--mute);margin-top:8px;letter-spacing:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:15px}
+.tabs a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" style="text-decoration:none;color:inherit"><b>Andy 老王 Property</b><span>PropNex Johor Bahru · REN 75728</span></a>
+<a class="wa" href="https://wa.me/60163200525" id="waTop" rel="noopener" target="_blank">WhatsApp Andy</a>
+</div></header>
+<section class="wrap hd">
+<nav aria-label="Free tools" class="tstrip" style="display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch"><a href="/tools/" style="flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap;background:#fff;color:#1A2A22;border:1px solid #C9C3B6">← All tools</a><a href="/tools/#quiz" style="flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap;background:#fff;color:#1A2A22;border:1px solid #C9C3B6">🧭 Which area suits me?</a><a href="/tools/#afford" style="flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap;background:#fff;color:#1A2A22;border:1px solid #C9C3B6">💰 How much can I buy?</a><a href="/tools/#yield" style="flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap;background:#fff;color:#1A2A22;border:1px solid #C9C3B6">📈 Rental yield</a><a href="/tools/buying-cost/" style="flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap;background:#fff;color:#1A2A22;border:1px solid #C9C3B6">🧾 Buying cost</a><a aria-current="page" href="/tools/loan-calculator/" style="flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap;background:#0B3B2C;color:#fff;border:1px solid #0B3B2C">🏦 Home loan &amp; DSR</a></nav>
+<h1>JB home loan calculator</h1>
+<nav aria-label="Calculators" class="tabs">
+<a data-t="afford" href="#afford">How much can I borrow?</a>
+<a data-t="dsr" href="#dsr">DSR check</a>
+<a data-t="monthly" href="#monthly">Monthly instalment</a>
+</nav>
+</section>
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start;padding-bottom:28px}
+.panel{background:var(--card);border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+.panel h2{font-family:'Noto Serif SC',serif;font-size:20px;margin:0 0 14px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.f label.w{grid-column:1/-1}
+.f input{min-height:48px;width:100%;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px;font-variant-numeric:tabular-nums}
+.f input:focus,.seg button:focus-visible,.tabs a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grp{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);grid-column:1/-1}
+.hide{display:none!important}
+.res{background:var(--navy);color:#fff;padding:clamp(20px,3vw,32px);position:sticky;top:12px}
+.res .k{font-size:14px;color:var(--gold)}
+.res .big{font-family:'Noto Serif SC',serif;font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.1;margin:4px 0 2px}
+.res .big.rng{font-size:clamp(28px,4.2vw,42px)}
+.res .pm{font-size:13px;color:#E7D3A6;margin:2px 0 6px}
+.res .sub{font-size:14px;color:#AFC4BA}
+.verdict{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;font-weight:700;font-size:15px}
+.meter{margin:36px 0 8px}
+.bar{position:relative;display:flex;height:34px;background:#1F2E42}
+.bar i{display:block;height:100%;transition:width .35s ease}
+.bar .lim{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff}
+.bar .lim span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#C6D6CE;margin-top:10px}
+.leg b{display:inline-block;width:10px;height:10px;margin-right:6px}
+.rows{margin-top:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2A6352;font-size:15px}
+.row:last-child{border-bottom:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.g{background:var(--gold);color:var(--navy)}
+.btn.o{background:transparent;color:#fff;border:1px solid #4B6E61}
+.note{font-size:13px;color:#AFC4BA;margin:14px 0 0;line-height:1.7}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap grid">
+<div class="panel">
+<h2 id="inTitle">Your details</h2>
+<div class="f">
+<label>Net monthly income (RM)<input id="inc" inputmode="numeric" min="0" step="100" type="number" value="6000"/></label>
+<label>Co-borrower net income (RM)<input id="co" inputmode="numeric" min="0" step="100" type="number" value="0"/></label>
+<label>Existing loans / month (RM)<input id="com" inputmode="numeric" min="0" step="50" type="number" value="800"/></label>
+<label>Age<input id="age" inputmode="numeric" max="65" min="18" step="1" type="number" value="30"/></label>
+<label class="w" id="lPrice">Property price (RM)<input id="price" inputmode="numeric" min="0" step="1000" type="number" value="500000"/></label>
+<label id="lDown">Down payment (%)<input id="down" inputmode="numeric" max="90" min="0" step="5" type="number" value="10"/></label>
+<label>Interest rate (%)<input id="rate" max="15" min="0" step="0.05" type="number" value="4.2"/></label>
+<label id="lYrs">Loan tenure (years)<input id="yrs" max="35" min="5" step="1" type="number" value="35"/></label>
+<div class="grp" id="gMar">Which housing loan is this?
+        <div class="seg" data-k="mar"><button data-v="0.9" type="button">1st or 2nd</button><button data-v="0.7" type="button">3rd or more</button></div>
+</div>
+</div>
+<p style="font-size:13px;color:var(--mute);margin:16px 0 0">Existing loans include car, personal, PTPTN and other housing loans. Many banks also count part of your credit card balance.</p>
+</div>
+<aside aria-live="polite" class="res">
+<div class="k" id="rK">You could borrow up to</div>
+<div class="big n" id="rBig">RM0</div>
+<div class="pm" id="rPm"></div>
+<div class="sub" id="rSub"></div>
+<div class="verdict hide" id="rVerdict"></div>
+<div class="meter">
+<div class="bar" id="bar"><i id="bCom" style="background:#7C8899"></i><i id="bNew" style="background:var(--gold)"></i><i id="bLeft" style="background:#3B6E8F"></i><span class="lim" id="bLim"><span id="bLimT">60%</span></span></div>
+<div class="leg"><span><b style="background:#7C8899"></b>Existing loans</span><span><b style="background:var(--gold)"></b>New instalment</span><span><b style="background:#3B6E8F"></b>Left over</span></div>
+</div>
+<div class="rows" id="rows"></div>
+<div class="acts">
+<a class="btn g" href="#" id="waRes" rel="noopener" target="_blank">Ask Andy to check with banks</a><a class="btn o" href="/new-launch/">See homes on JB Property Guide</a>
+</div>
+<div class="share on-dark"><span class="sl">Share this calculator</span><div class="sbs"><a aria-label="Share on WhatsApp" class="sb swa" href="#" id="shWa" rel="noopener" target="_blank" title="WhatsApp"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"></path></svg></a><a aria-label="Share on Facebook" class="sb sfb" href="#" id="shFb" rel="noopener" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="currentColor"></path></svg></a><a aria-label="Share on Telegram" class="sb stg" href="https://t.me/share/url?url=https://jbpropertyguide.com/tools/loan-calculator/&amp;text=%E6%96%B0%E5%B1%B1%E5%85%8D%E8%B4%B9%E8%B4%B7%E6%AC%BE%E8%AE%A1%E7%AE%97%E6%9C%BA" rel="noopener" target="_blank" title="Telegram"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"></path></svg></a><button aria-label="Copy link" class="sb scp" id="copy" title="Copy link" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></button><button aria-label="More ways to share" class="sb sn" hidden="" id="shNative" title="More" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg></button></div></div>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Estimate only, not a loan approval. Each bank sets its own DSR limit, income rules and valuation; tenure is capped at 35 years or age 70.</p>
+</aside>
+</main>
+<style>
+.how{background:var(--card);border-top:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:32px}
+.how h3{font-family:'Noto Serif SC',serif;font-size:18px;margin:0 0 6px}
+.how p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:760px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
+.foot{background:var(--navy);color:#C6D6CE;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-block:26px}
+.foot a{color:#fff;margin-right:16px;display:inline-block;padding:6px 0}
+</style>
+<section class="how"><div class="wrap">
+<div><h3>What is DSR?</h3><p>Debt service ratio is all your monthly loan payments, including the new home loan, divided by your net income. Banks use it to decide how much they will lend. DSR =</p></div>
+<div><h3>A general guide</h3><p>Up to 60%: comfortable for most banks. 60–70%: depends on the bank and your income. Above 70%: likely hard to approve. ≤ 60%</p></div>
+<div><h3>Improve your chances</h3><p>Clear small loans first, add a co-borrower, choose a longer tenure, or lower the price. Andy can compare several banks for you.</p></div>
+</div></section>
+<footer class="foot"><div class="wrap">
+<div><b style="color:#fff;font-family:'Noto Serif SC',serif">Andy Ong 老王</b> · Team Leader, PropNex Johor Bahru · REN 75728<br/>WhatsApp 016-320 0525</div>
+<div><a href="https://www.tiktok.com/@abangandyong" rel="noopener" target="_blank">TikTok</a><a href="https://www.facebook.com/profile.php?id=61571338471071" rel="noopener" target="_blank">Facebook</a><a href="https://xhslink.com/m/37JfnLflrb7" rel="noopener" target="_blank">RED (Xiaohongshu)</a><a href="https://youtube.com/@andyonglaowang" rel="noopener" target="_blank">YouTube</a></div>
+</div></footer>
+<script>
+{
+const WA = '60163200525';
+const $ = (id) => document.getElementById(id);
+const rm = (x) => 'RM' + Math.round(Math.max(0, x)).toLocaleString('en-MY');
+const pmt = (L, r, y) => { const i = r / 1200, n = y * 12; return L <= 0 ? 0 : (i === 0 ? L / n : L * i / (1 - Math.pow(1 + i, -n))); };
+const pv = (M, r, y) => { const i = r / 1200, n = y * 12; return M <= 0 ? 0 : (i === 0 ? M * n : M * (1 - Math.pow(1 + i, -n)) / i); };
+const IDS = ['inc', 'co', 'com', 'age', 'price', 'down', 'rate', 'yrs'];
+const st = { tab: 'afford', mar: 0.9, lim: 0.6 };
+try { const sv = JSON.parse(localStorage.getItem('jbloan') || '{}'); IDS.forEach(k => { if (sv[k] != null) $(k).value = sv[k]; }); if (sv.mar) st.mar = sv.mar; } catch (e) {}
+const num = (k) => { const v = parseFloat($(k).value); return isFinite(v) ? Math.max(0, v) : 0; };
+const ZHL = /^zh/i.test(document.documentElement.lang || '');
+const k1 = (x) => Math.round(Math.max(0, x) / 1000) * 1000;
+const rng = (x) => rm(k1(x * 0.9)) + ' – ' + rm(k1(x * 1.1));
+const verdict = (d) => d <= 0.6 ? ['Comfortable for most banks · 多数银行可接受', 'var(--ok)'] : d <= 0.7 ? ['Depends on the bank and income · 视银行与收入而定', 'var(--warn)'] : ['Likely hard to approve · 较难获批', 'var(--bad)'];
+
+function calc() {
+  const inc = num('inc') + num('co'), com = num('com'), age = Math.min(65, Math.max(18, num('age') || 30)), rate = num('rate');
+  const maxYrs = Math.max(5, Math.min(35, 70 - age));
+  const rows = []; let big = 0, k = '', sub = '', d = null, newInst = 0, msg = '';
+  if (st.tab === 'afford') {
+    newInst = Math.max(0, inc * st.lim - com);
+    const loan = pv(newInst, rate, maxYrs), price = loan / st.mar;
+    k = 'You could borrow about · 你大约可以贷到'; big = rng(loan);
+    sub = ZHL ? Math.round(st.mar * 100) + '% 贷款 · ' + maxYrs + ' 年 · ' + rate + '% · 保守估算' : Math.round(st.mar * 100) + '% loan · ' + maxYrs + ' years · ' + rate + '% · conservative estimate';
+    rows.push(['Property price you could buy · 可买房价', rng(price)], ['Max monthly instalment · 最高月供', rm(newInst)], ['Down payment needed · 需准备首期', rm(price - loan)], ['Total monthly income · 总净收入', rm(inc)]);
+    d = inc ? (com + newInst) / inc : 0;
+    msg = '您好 Andy，我用了新山房贷计算器：\n每月净收入：' + rm(inc) + '\n现有每月贷款：' + rm(com) + '\n年龄：' + age + '\n估计可贷：约 ' + rng(loan) + '（可买约 ' + rng(price) + '）\n想请您帮我问银行，谢谢！';
+  } else if (st.tab === 'dsr') {
+    const price = num('price'), loan = price * st.mar; newInst = pmt(loan, rate, maxYrs);
+    d = inc ? (com + newInst) / inc : 0;
+    k = 'Your DSR · 你的 DSR'; big = null;
+    sub = 'On ' + rm(price) + ' · ' + Math.round(st.mar * 100) + '% loan · ' + maxYrs + ' years · ' + rate + '%';
+    rows.push(['Loan amount · 贷款额', rm(loan)], ['New monthly instalment · 新房贷月供', rm(newInst)], ['All loans per month · 每月总供款', rm(com + newInst)], ['Income needed for 60% DSR · 60% DSR 所需收入', rm((com + newInst) / 0.6)]);
+    msg = '您好 Andy，我用了新山房贷计算器检查 DSR：\n房价：' + rm(price) + '\n每月净收入：' + rm(inc) + '\n现有每月贷款：' + rm(com) + '\nDSR：' + Math.round(d * 100) + '%\n想请您帮我看看能不能批，谢谢！';
+  } else {
+    const price = num('price'), dp = Math.min(90, num('down')), yrs = Math.min(maxYrs, Math.max(5, num('yrs') || 35));
+    const loan = price * (1 - dp / 100); newInst = pmt(loan, rate, yrs);
+    const total = newInst * yrs * 12;
+    k = 'Monthly instalment · 每月供款'; big = newInst;
+    sub = rm(loan) + ' loan · ' + yrs + ' years · ' + rate + '%';
+    rows.push(['Down payment · 首期', rm(price - loan)], ['Total interest · 总利息', rm(total - loan)], ['Total repayment · 总还款', rm(total)], ['Income needed for 60% DSR · 60% DSR 所需收入', rm((com + newInst) / 0.6)]);
+    d = inc ? (com + newInst) / inc : 0;
+    msg = '您好 Andy，我用了新山房贷计算器：\n房价：' + rm(price) + '\n首期：' + dp + '%\n每月供款：约 ' + rm(newInst) + '（' + yrs + ' 年，' + rate + '%）\n想了解更多，谢谢！';
+  }
+  $('rK').textContent = k;
+  $('rBig').textContent = big === null ? Math.round(d * 100) + '%' : (typeof big === 'string' ? big : rm(big));
+  $('rBig').classList.toggle('rng', typeof big === 'string');
+  $('rPm').textContent = typeof big === 'string' ? 'Actual approval may be about 10% higher or lower · 实际批准的数额可能上下 10% 左右' : '';
+  $('rSub').textContent = sub;
+  const v = $('rVerdict');
+  if (st.tab !== 'afford') { const vv = verdict(d); v.textContent = vv[0]; v.style.background = vv[1]; v.classList.remove('hide'); } else v.classList.add('hide');
+  $('rows').innerHTML = rows.map(r => '<div class="row"><span>' + r[0] + '</span><strong class="n">' + r[1] + '</strong></div>').join('');
+  const scale = Math.max(1, (com + newInst) / (inc || 1));
+  const w = (x) => (inc ? Math.min(100, x / inc / scale * 100) : 0) + '%';
+  $('bCom').style.width = w(com); $('bNew').style.width = w(newInst); $('bLeft').style.width = w(Math.max(0, inc - com - newInst));
+  const limPct = 0.6;
+  $('bLim').style.left = Math.min(100, limPct * 100 / scale) + '%'; $('bLimT').textContent = 'DSR ' + Math.round(limPct * 100) + '%';
+  $('waRes').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  try { const sv = { mar: st.mar, lim: st.lim }; IDS.forEach(x => sv[x] = $(x).value); localStorage.setItem('jbloan', JSON.stringify(sv)); } catch (e) {}
+}
+
+function setTab(t) {
+  if (['afford', 'dsr', 'monthly'].indexOf(t) < 0) t = 'afford';
+  st.tab = t;
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t ? 'page' : 'false'));
+  $('lPrice').classList.toggle('hide', t === 'afford');
+  $('lDown').classList.toggle('hide', t !== 'monthly');
+  $('lYrs').classList.toggle('hide', t !== 'monthly');
+  $('gMar').classList.toggle('hide', t === 'monthly');
+  
+  calc();
+}
+function paintSeg() {
+  document.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.v) === st[g.dataset.k]))));
+}
+document.querySelectorAll('.seg').forEach(g => g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st[g.dataset.k] = parseFloat(b.dataset.v); paintSeg(); calc(); }));
+IDS.forEach(k => $(k).addEventListener('input', calc));
+window.addEventListener('hashchange', () => setTab(location.hash.slice(1)));
+document.querySelectorAll('.tabs a[data-t]').forEach(a => a.addEventListener('click', (ev) => { ev.preventDefault(); try { history.replaceState(history.state, '', a.getAttribute('href')); } catch (e) {} setTab(a.dataset.t); }));
+
+const shareUrl = () => 'https://jbpropertyguide.com/tools/loan-calculator/';
+const shareText = '新山房贷计算器：1 分钟算出我能贷多少、DSR 过不过、每月供多少 👉 ';
+$('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + shareUrl());
+$('shFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl());
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(shareUrl()); $('copied').textContent = 'Link copied · 连结已复制'; }
+  catch (e) { $('copied').textContent = 'Copy this link · 复制这个连结：' + shareUrl(); }
+});
+
+try { const qp = new URLSearchParams(location.search), pq = parseFloat(qp.get('price')); if (pq > 0) $('price').value = pq; } catch (e) {}
+paintSeg();
+setTab(location.hash.slice(1));
+}
+</script>
+<script>(function(){var b=document.getElementById('shNative');if(b&&navigator.share){b.hidden=false;b.onclick=function(){navigator.share({title:document.title,text:'新山房贷计算器：1 分钟算出我能贷多少、DSR 过不过、每月供多少 👉',url:'https://jbpropertyguide.com/tools/loan-calculator/'}).catch(function(){});};}var c=document.getElementById('copy');if(c){c.addEventListener('click',function(){c.classList.add('ok');setTimeout(function(){c.classList.remove('ok');},2000);});}})();</script>
+<script>{const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+/* ---------- language: switch + dynamic text ---------- */
+const LANG = document.documentElement.lang.indexOf('zh') === 0 ? 'zh' : 'en';
+$$('.lsw').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('jbpg-lang', a.dataset.lang || (LANG === 'zh' ? 'en' : 'zh')); } catch (e) {} }));
+try { if (LANG === 'zh' && !localStorage.getItem('jbpg-lang')) localStorage.setItem('jbpg-lang', 'zh'); } catch (e) {}
+const CJ = /[\u3400-\u9fff\u3000-\u303f\uff01-\uff60]/, LA = /[A-Za-z]{2,}/;
+const hz = (s) => CJ.test(s.replace(/老王/g, '')), hl = (s) => LA.test(s.replace(/老王/g, ''));
+const pick = (s) => {
+  if (!(hz(s) && hl(s))) return null;
+  const core = s.trim(); if (!core) return null;
+  if (core.indexOf(' · ') >= 0) {
+    const parts = core.split(' · '); const k = parts.map(p => hz(p) ? 'zh' : (hl(p) ? 'en' : 'n'));
+    if (k.indexOf('zh') >= 0 && k.indexOf('en') >= 0) { const o = parts.filter((p, i) => k[i] === LANG || k[i] === 'n').join(' · ').trim(); if (o) return s.replace(core, o); }
+  }
+  const m = core.replace(/老王/g, '\u0001\u0002'); const i = m.search(CJ);
+  const enOk = (en, zh) => { const w = (en.match(/[A-Za-z]+/g) || []).filter(x => !/^(RM|X+|k|mil|sqft|sq|ft|m|km)$/i.test(x)); if (!w.length || /^[，。、；：的与和及旁之,.;:]/.test(zh.trim())) return false; if (w.some(x => x.length >= 2 && x === x.toLowerCase())) return true; if (w.length >= 2 && w.some(x => x.length >= 3 && x === x.toUpperCase())) return true; if (w.length === 1 && w[0].length >= 3 && zh.trim().length <= 12) return true; return w.length <= 4 && w.some(x => x.length >= 3) && zh.trim().length <= 8; };
+  if (i > 0) { const en = m.slice(0, i), zh = m.slice(i); if (LA.test(en) && !CJ.test(en) && enOk(en, zh)) {
+    const o = (LANG === 'en' ? en.replace(/[\s·\/|:–-]+$/, '') : zh).replace(/\u0001\u0002/g, '老王').trim();
+    const ar = core.match(/\s*[→↓]+\s*$/); return s.replace(core, o + (ar && o.indexOf(ar[0].trim()) < 0 ? ' ' + ar[0].trim() : ''));
+  } }
+  return null;
+};
+const pairs = (root) => {
+  const els = root.nodeType === 1 ? [root, ...root.querySelectorAll('*')] : [];
+  els.reverse().forEach(el => {
+    if (!el.isConnected && el !== root) return;
+    const z = el.lastElementChild; if (!z || !/^(SPAN|SMALL)$/.test(z.nodeName) || z.querySelector('a,button,img,input')) return;
+    const zt = z.textContent; const cj = (zt.match(/[\u3400-\u9fff]/g) || []).length, la = (zt.match(/[A-Za-z]/g) || []).length;
+    if (!cj || cj < la * 0.6) return;
+    const others = [...el.childNodes].filter(n => n !== z);
+    if (others.some(n => n.nodeType === 1 && (!/^(B|STRONG|EM|I|BR|SPAN|SMALL)$/.test(n.nodeName) || n.querySelector('a,button,img,input,svg')))) return;
+    const ot = others.map(n => n.textContent).join('');
+    if (!hl(ot) || hz(ot)) return;
+    if (LANG === 'en') z.remove(); else { others.forEach(n => n.remove()); z.replaceWith(...z.childNodes); }
+  });
+};
+const langify = (root) => {
+  if (root.nodeType === 1) pairs(root);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) ? 2 : 1 });
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => { const r = pick(n.nodeValue); if (r !== null && r !== n.nodeValue) n.nodeValue = r; });
+};
+pairs(document.body); langify(document.body);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 3) { const r = pick(n.nodeValue); if (r !== null && r !== n.nodeValue) n.nodeValue = r; } else if (n.nodeType === 1) langify(n); }))).observe(document.body, { childList: true, subtree: true });
+
+/* hero video: phones get the small file; skipped on data saver, slow 2G or reduced motion; loads after the page */
+(() => {
+  const v = document.querySelector('.cv'); if (!v) return;
+  const c = navigator.connection || {};
+  if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const go = () => { v.src = innerWidth < 760 ? v.dataset.m : v.dataset.d; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', () => setTimeout(go, 300), { once: true });
+  document.addEventListener('visibilitychange', () => { if (!v.src) return; document.hidden ? v.pause() : v.play().catch(() => {}); });
+})();
+/* soft fade-in on scroll */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const els = document.querySelectorAll('main section:not(.cine) .grid3>*, main section:not(.cine) .card, main .kick, main h2.t, .need, #start .wrap>div>div');
+  if (!els.length) return;
+  document.documentElement.classList.add('js-rv');
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rv-i'); el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+})();
+
+/* analytics events (only fire when GA4 / Meta / TikTok tags are installed) */
+const track = (ev, p) => {
+  p = p || {};
+  try { window.gtag && gtag('event', ev, p); } catch (e) {}
+  try { window.fbq && fbq('track', ev === 'generate_lead' ? 'Lead' : 'Contact', p); } catch (e) {}
+  try { window.ttq && ttq.track(ev === 'generate_lead' ? 'SubmitForm' : 'Contact', p); } catch (e) {}
+};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+  if (a) track('whatsapp_click', { page: location.pathname, label: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 60) });
+  const s = e.target.closest && e.target.closest('.share .sb');
+  if (s && !a) track('share', { method: s.className.replace(/.*\bs(wa|fb|tg|cp|n)\b.*/, '$1'), page: location.pathname });
+}, true);
+/* lead form: Netlify Forms, with a WhatsApp fallback so no enquiry is lost */
+$$('form[data-lead]').forEach((f) => {
+  const zh = location.pathname.indexOf('/zh/') === 0;
+  if (f.elements.page) f.elements.page.value = location.href;
+  const msg = $('.lmsg', f), btn = $('button[type=submit]', f);
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (f.reportValidity && !f.reportValidity()) return;
+    btn.disabled = true; msg.textContent = zh ? '发送中…' : 'Sending…';
+    const fd = new FormData(f);
+    let ok = false;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() });
+      ok = r.ok;
+    } catch (err) {}
+    const proj = fd.get('project') || '';
+    track('generate_lead', { project: proj, page: location.pathname });
+    if (ok) { location.href = (zh ? '/zh' : '') + '/thanks/'; return; }
+    const sel = (n) => { const el = f.elements[n]; return el && el.selectedIndex > 0 || (el && n === 'want') ? el.options[el.selectedIndex].text : ''; };
+    const lines = [zh ? '您好 Andy，我是 ' + fd.get('name') + '。' : 'Hi Andy, I am ' + fd.get('name') + '.',
+      (zh ? '项目：' : 'Project: ') + proj, (zh ? '我想要：' : 'I would like: ') + sel('want')];
+    if (sel('budget')) lines.push((zh ? '预算：' : 'Budget: ') + sel('budget'));
+    lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
+    window.open('https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    msg.textContent = zh ? '表格暂时送不出去，已为你打开 WhatsApp，按「发送」就能把资料传给 Andy。' : 'The form could not be sent, so WhatsApp has opened with your details. Tap Send to reach Andy.';
+    btn.disabled = false;
+  });
+});
+
+
+
+}</script></body>
+</html>
