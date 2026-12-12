@@ -352,24 +352,16 @@ $$('form[data-lead]').forEach((f) => {
   f.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (f.reportValidity && !f.reportValidity()) return;
-    btn.disabled = true; msg.textContent = zh ? '发送中…' : 'Sending…';
     const fd = new FormData(f);
-    let ok = false;
-    try {
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() });
-      ok = r.ok;
-    } catch (err) {}
     const proj = fd.get('project') || '';
     track('generate_lead', { project: proj, page: location.pathname });
-    if (ok) { location.href = (zh ? '/zh' : '') + '/thanks/'; return; }
     const sel = (n) => { const el = f.elements[n]; return el && el.selectedIndex > 0 || (el && n === 'want') ? el.options[el.selectedIndex].text : ''; };
     const lines = [zh ? '您好 Andy，我是 ' + fd.get('name') + '。' : 'Hi Andy, I am ' + fd.get('name') + '.',
       (zh ? '项目：' : 'Project: ') + proj, (zh ? '我想要：' : 'I would like: ') + sel('want')];
     if (sel('budget')) lines.push((zh ? '预算：' : 'Budget: ') + sel('budget'));
     lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
     window.open('https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-    msg.textContent = zh ? '表格暂时送不出去，已为你打开 WhatsApp，按「发送」就能把资料传给 Andy。' : 'The form could not be sent, so WhatsApp has opened with your details. Tap Send to reach Andy.';
-    btn.disabled = false;
+    msg.textContent = zh ? '已为你打开 WhatsApp，按「发送」就能把资料传给 Andy。' : 'WhatsApp has opened with your details. Tap Send to reach Andy.';
   });
 });
 
