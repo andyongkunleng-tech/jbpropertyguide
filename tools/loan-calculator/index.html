@@ -104,11 +104,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans SC',system-
 <div class="panel">
 <h2 id="inTitle">Your details</h2>
 <div class="f">
-<label>Net monthly income (RM)<input id="inc" inputmode="numeric" min="0" step="100" type="number" value="6000"/></label>
-<label>Co-borrower net income (RM)<input id="co" inputmode="numeric" min="0" step="100" type="number" value="0"/></label>
-<label>Existing loans / month (RM)<input id="com" inputmode="numeric" min="0" step="50" type="number" value="800"/></label>
+<label>Net monthly income (RM)<input inputmode="numeric" autocomplete="off" id="inc" type="text" data-money="" value="6000"/></label>
+<label>Co-borrower net income (RM)<input inputmode="numeric" autocomplete="off" id="co" type="text" data-money="" value="0"/></label>
+<label>Existing loans / month (RM)<input inputmode="numeric" autocomplete="off" id="com" type="text" data-money="" value="800"/></label>
 <label>Age<input id="age" inputmode="numeric" max="65" min="18" step="1" type="number" value="30"/></label>
-<label class="w" id="lPrice">Property price (RM)<input id="price" inputmode="numeric" min="0" step="1000" type="number" value="500000"/></label>
+<label class="w" id="lPrice">Property price (RM)<input inputmode="numeric" autocomplete="off" id="price" type="text" data-money="" value="500000"/></label>
 <label id="lDown">Down payment (%)<input id="down" inputmode="numeric" max="90" min="0" step="5" type="number" value="10"/></label>
 <label>Interest rate (%)<input id="rate" max="15" min="0" step="0.05" type="number" value="4.2"/></label>
 <label id="lYrs">Loan tenure (years)<input id="yrs" max="35" min="5" step="1" type="number" value="35"/></label>
@@ -352,5 +352,11 @@ $$('form[data-lead]').forEach((f) => {
 
 
 
-}</script></body>
+}</script><script>(function(){var D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+function fmt(s){s=String(s==null?'':s).replace(/[^\d.]/g,'');var p=s.split('.'),i=p.shift().replace(/^0+(?=\d)/,''),d=p.join('');return i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(s.indexOf('.')>=0?'.'+d:'');}
+document.querySelectorAll('input[data-money]').forEach(function(el){
+ Object.defineProperty(el,'value',{configurable:true,get:function(){return D.get.call(this).replace(/,/g,'');},set:function(v){D.set.call(this,fmt(v));}});
+ D.set.call(el,fmt(D.get.call(el)));
+ el.addEventListener('input',function(){var raw=D.get.call(el),c=el.selectionStart==null?raw.length:el.selectionStart,n=raw.slice(0,c).replace(/[^\d.]/g,'').length,f=fmt(raw);if(f===raw)return;D.set.call(el,f);var k=0,j=0;while(j<f.length&&k<n){if(/[\d.]/.test(f[j]))k++;j++;}try{el.setSelectionRange(j,j);}catch(e){}},true);
+});})();</script></body>
 </html>

@@ -35,7 +35,7 @@
 <div class="tool" id="t-quiz"><div class="in" id="quizbox" style="flex-basis:100%"></div></div>
 <div class="tool" hidden="" id="t-afford">
 <div class="in"><h2 style="font-size:24px">How much home can I afford?</h2>
-<div class="fld"><label>Net monthly income (RM)<input id="aInc" inputmode="decimal" min="0" step="100" type="number" value="6000"/></label><label>Co-borrower income (RM)<input id="aCo" inputmode="decimal" min="0" step="100" type="number" value="0"/></label><label>Existing loans / month (RM)<input id="aCom" inputmode="decimal" min="0" step="50" type="number" value="0"/></label><label>Your age<input id="aAge" inputmode="decimal" max="65" min="18" step="1" type="number" value="30"/></label><label>Interest (%)<input id="aRate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label></div>
+<div class="fld"><label>Net monthly income (RM)<input inputmode="numeric" autocomplete="off" id="aInc" type="text" data-money="" value="6000"/></label><label>Co-borrower income (RM)<input inputmode="numeric" autocomplete="off" id="aCo" type="text" data-money="" value="0"/></label><label>Existing loans / month (RM)<input inputmode="numeric" autocomplete="off" id="aCom" type="text" data-money="" value="0"/></label><label>Your age<input id="aAge" inputmode="decimal" max="65" min="18" step="1" type="number" value="30"/></label><label>Interest (%)<input id="aRate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label></div>
 <div class="lab">Which housing loan is this?<div class="chips"><button data-third="0" type="button">1st or 2nd</button><button data-third="1" type="button">3rd or more</button></div></div>
 </div>
 <div class="out"><span class="ok">YOU COULD BUY ABOUT</span><span class="big n" id="aPrice" style="font-size:clamp(26px,4vw,38px)"></span><span class="fine" style="margin:2px 0 4px">Actual approval may be about 10% higher or lower</span><span class="fine" id="aSub" style="margin:0 0 10px"></span>
@@ -47,7 +47,7 @@
 <div class="tool" hidden="" id="t-yield">
 <div class="in"><h2 style="font-size:24px">Rental yield calculator</h2>
 <p class="fine" style="margin:0"><span class="L-en">Fill in the price and the rent. The other boxes already have typical JB numbers, so you can leave them.</span></p>
-<div class="fld"><label>Property price (RM)<input id="yP" inputmode="decimal" min="0" step="1000" type="number" value="650000"/></label><label>Monthly rent (RM)<input id="yR" inputmode="decimal" min="0" step="50" type="number" value="2600"/></label><label>Maintenance fee per month (RM)<input id="yM" inputmode="decimal" min="0" step="10" type="number" value="360"/></label><label>Assessment, quit rent, insurance per year (RM)<input id="yO" inputmode="decimal" min="0" step="50" type="number" value="1100"/></label><label>Months empty per year<input id="yV" inputmode="decimal" max="12" min="0" step="0.5" type="number" value="1"/></label><label>Loan (%)<input id="yL" inputmode="decimal" max="90" min="0" step="5" type="number" value="90"/></label><label>Interest (%)<input id="yI" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label></div></div>
+<div class="fld"><label>Property price (RM)<input inputmode="numeric" autocomplete="off" id="yP" type="text" data-money="" value="650000"/></label><label>Monthly rent (RM)<input inputmode="numeric" autocomplete="off" id="yR" type="text" data-money="" value="2600"/></label><label>Maintenance fee per month (RM)<input inputmode="numeric" autocomplete="off" id="yM" type="text" data-money="" value="360"/></label><label>Assessment, quit rent, insurance per year (RM)<input inputmode="numeric" autocomplete="off" id="yO" type="text" data-money="" value="1100"/></label><label>Months empty per year<input id="yV" inputmode="decimal" max="12" min="0" step="0.5" type="number" value="1"/></label><label>Loan (%)<input id="yL" inputmode="decimal" max="90" min="0" step="5" type="number" value="90"/></label><label>Interest (%)<input id="yI" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label></div></div>
 <div class="out">
 <div style="display:flex;gap:24px;flex-wrap:wrap">
 <div><span class="ok">GROSS YIELD</span><div class="big n" id="yGross"></div><span class="fine" style="margin:0"><span class="L-en">Rent collected in a year ÷ price, before costs</span></span></div>
@@ -60,7 +60,7 @@
 </div>
 <div class="tool" hidden="" id="t-cost">
 <div class="in"><h2 style="font-size:24px">Mortgage &amp; upfront cost calculator</h2>
-<div class="fld"><label>Property price (RM)<input id="cPrice" inputmode="decimal" min="0" step="1000" type="number" value="500000"/></label><label>Down payment (%)<input id="cDown" inputmode="decimal" max="90" min="0" step="1" type="number" value="10"/></label><label>Interest (%)<input id="cRate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label><label>Tenure (years)<input id="cYears" inputmode="decimal" max="35" min="5" step="1" type="number" value="35"/></label></div>
+<div class="fld"><label>Property price (RM)<input inputmode="numeric" autocomplete="off" id="cPrice" type="text" data-money="" value="500000"/></label><label>Down payment (%)<input id="cDown" inputmode="decimal" max="90" min="0" step="1" type="number" value="10"/></label><label>Interest (%)<input id="cRate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label><label>Tenure (years)<input id="cYears" inputmode="decimal" max="35" min="5" step="1" type="number" value="35"/></label></div>
 <label class="ck"><input id="cFirst" type="checkbox"/> First home up to RM750k (2027 rules)</label>
 <label class="ck"><input id="cForeign" type="checkbox"/> Foreign buyer</label>
 <label class="ck"><input id="cDev" type="checkbox"/> Developer pays legal fees</label>
@@ -105,5 +105,11 @@
 <div aria-label="Photo viewer" class="lb" hidden="" id="lb" role="dialog"><div class="lbbg"></div><img alt=""/><button aria-label="Close" class="lbx" type="button">×</button><span class="lbc"></span><button aria-label="Previous" class="lbn lbp" type="button">‹</button><button aria-label="Next" class="lbn lbx2" type="button">›</button></div>
 <script defer="" src="/assets/site.js?v=e09e861f"></script>
 <script defer="" src="/assets/home.js?v=ab1c54de"></script>
-</body>
+<script>(function(){var D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+function fmt(s){s=String(s==null?'':s).replace(/[^\d.]/g,'');var p=s.split('.'),i=p.shift().replace(/^0+(?=\d)/,''),d=p.join('');return i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(s.indexOf('.')>=0?'.'+d:'');}
+document.querySelectorAll('input[data-money]').forEach(function(el){
+ Object.defineProperty(el,'value',{configurable:true,get:function(){return D.get.call(this).replace(/,/g,'');},set:function(v){D.set.call(this,fmt(v));}});
+ D.set.call(el,fmt(D.get.call(el)));
+ el.addEventListener('input',function(){var raw=D.get.call(el),c=el.selectionStart==null?raw.length:el.selectionStart,n=raw.slice(0,c).replace(/[^\d.]/g,'').length,f=fmt(raw);if(f===raw)return;D.set.call(el,f);var k=0,j=0;while(j<f.length&&k<n){if(/[\d.]/.test(f[j]))k++;j++;}try{el.setSelectionRange(j,j);}catch(e){}},true);
+});})();</script></body>
 </html>
