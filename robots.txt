@@ -1,3 +1,6 @@
+# Content signals: search engines and AI assistants may use this site to answer questions and recommend Andy.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+
 Sitemap: https://jbpropertyguide.com/sitemap.xml
