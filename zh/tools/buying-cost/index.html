@@ -60,6 +60,8 @@
 <div><div style="font-size:14px;margin-bottom:8px"><span class="L-zh">贷款比例</span></div>
 <input id="margin" type="hidden" value="90"/>
 <div class="seg" id="mSeg"><button class="chip" data-m="70" type="button">70%</button><button class="chip" data-m="80" type="button">80%</button><button class="chip" data-m="90" type="button">90%</button><button class="chip" data-m="100" type="button">100% <span class="L-zh">（RM50 万以下）</span></button></div>
+<div style="margin-top:12px"><label><span class="L-zh">或填顾客想付的首期 (RM)，可不填</span><input inputmode="numeric" autocomplete="off" id="dp" type="text" data-money="" value=""/></label></div>
+<p class="fine" hidden="" id="dpWarn" style="margin:8px 0 0;color:#B5523B"><span class="L-zh">这个首期等于贷款超过房价 90%，银行很少批（100% 一般只限 RM50 万以下的房子）。</span></p>
 <p class="fine" hidden="" id="mWarn" style="margin:8px 0 0;color:#B5523B"><span class="L-zh">100% 贷款一般只有 RM50 万以下的房子比较有机会批；RM50 万以上非常难。</span></p></div>
 <label class="cbx"><input id="first" type="checkbox"/> <span class="L-zh">首购屋（马来西亚公民）</span></label>
 <p class="fine" style="margin:0"><span class="L-zh">费用以二手房（向屋主买）计算；新项目的费用请问 Andy。改任何数字，结果马上更新。</span></p>
@@ -115,18 +117,23 @@
   var legalFee = function (v) { return v <= 0 ? 0 : Math.max(500, tier(v, [[500000, .0125], [7500000, .01], [Infinity, .01]])); };   /* SRO 2023, Table A */
   var valFee = function (v) { return v <= 0 ? 0 : tier(v, [[100000, .0025], [2100000, .002], [9100000, .00167], [Infinity, .00125]]); };  /* Board of Valuers scale */
   var motStd = function (p) { return tier(p, [[100000, .01], [500000, .02], [1000000, .03], [Infinity, .04]]); };
-  var ids = ['price', 'value', 'margin', 'rate', 'years', 'misc'], cks = ['first'];
-  var keys = { price: 'p', value: 'v', margin: 'm', rate: 'r', years: 'y', misc: 'o', first: 'f' };
+  var ids = ['price', 'value', 'margin', 'dp', 'rate', 'years', 'misc'], cks = ['first'];
+  var keys = { price: 'p', value: 'v', margin: 'm', dp: 'd', rate: 'r', years: 'y', misc: 'o', first: 'f' };
   ids.forEach(function (k) { if (qp.get(keys[k])) $(k).value = qp.get(keys[k]); });
   cks.forEach(function (k) { if (qp.get(keys[k]) === '1') $(k).checked = true; });
   var last = '';
   function calc() {
     var P = Math.max(0, num('price', 0)), M = Math.min(100, Math.max(0, num('margin', 90))), R = Math.max(0, num('rate', 4.2)), Y = Math.min(35, Math.max(5, num('years', 35))), O = Math.max(0, num('misc', 0));
     var first = $('first').checked, foreign = false;
-    document.querySelectorAll('#mSeg [data-m]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.m === M)); });
-    $('mWarn').hidden = !(M === 100 && P > 500000);
     var V = Math.max(0, num('value', 0)), hasV = V > 0 && V !== P, base = V > 0 ? V : P;
-    var loan = base * M / 100, extra = Math.max(0, loan - P), down = Math.max(0, P - loan), mo = pmt(loan, R, Y);
+    var DP = Math.max(0, num('dp', 0)), useDP = DP > 0 && P > 0;
+    var loan, extra, down;
+    if (useDP) { down = Math.min(DP, P); loan = P - down; extra = 0; M = base > 0 ? Math.round(loan / base * 1000) / 10 : 0; }
+    else { loan = base * M / 100; extra = Math.max(0, loan - P); down = Math.max(0, P - loan); }
+    var mo = pmt(loan, R, Y);
+    document.querySelectorAll('#mSeg [data-m]').forEach(function (b) { b.setAttribute('aria-pressed', String(!useDP && +b.dataset.m === M)); });
+    $('mWarn').hidden = !(!useDP && M === 100 && P > 500000);
+    $('dpWarn').hidden = !(useDP && M > 90);
     var val = loan > 0 ? valFee(base) * (1 + SST) : 0, dutyBase = Math.max(P, V);
     var spa = legalFee(P) * (1 + SST) + SPA_DISB;
     var lla = loan <= 0 ? 0 : legalFee(loan) * (1 + SST) + LOAN_DISB;
@@ -138,7 +145,7 @@
     var ex = T('Exempt', '豁免');
     var rows1 = [[T('Property price', '房价'), rm(P)]];
     if (hasV) rows1.push([T('Bank valuation', '银行估价'), rm(V)]);
-    rows1.push([T('Loan margin', '贷款比例'), M + '%' + (hasV ? T(' of valuation', '（照估价）') : '')], [T('Loan amount', '贷款额'), rm(loan)], [T('Down payment', '首期'), rm(down)]);
+    rows1.push([T('Loan margin', '贷款比例'), M + '%' + (hasV ? T(' of valuation', '（照估价）') : '') + (useDP ? T(' (from your down payment)', '（按您填的首期）') : '')], [T('Loan amount', '贷款额'), rm(loan)], [T('Down payment', '首期'), rm(down)]);
     if (extra > 0) rows1.push([T('Extra loan above the price', '比房价多贷出来的钱'), '+' + rm(extra)]);
     rows1.push([T('Interest', '利率'), R + '% @ ' + Y + T(' years', ' 年')], [T('Monthly instalment', '每月供款'), rm(mo)]);
     var rows2 = [[T('Valuation fee (incl. 8% SST)', '估价费（含 8% SST）'), rm(val)],
@@ -171,7 +178,7 @@
     $('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(last);
     $('askAndy').href = 'https://wa.me/60163200525?text=' + encodeURIComponent(T('Hi Andy, I used your buying cost calculator:\n', '您好 Andy，我用了您的买房费用计算器：\n') + sum + '\n' + url + T('\nCan you help me check?', '\n想请您帮我看看，谢谢！'));
   }
-  $('mSeg').addEventListener('click', function (ev) { var b = ev.target.closest('[data-m]'); if (!b) return; $('margin').value = b.dataset.m; calc(); });
+  $('mSeg').addEventListener('click', function (ev) { var b = ev.target.closest('[data-m]'); if (!b) return; $('margin').value = b.dataset.m; $('dp').value = ''; calc(); });
   document.getElementById('cc').addEventListener('input', calc);
   document.getElementById('cc').addEventListener('change', calc);
   $('copyR').addEventListener('click', function () {
@@ -179,7 +186,14 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(last).then(done, function () { prompt('', last); });
     else { prompt('', last); }
   });
-  $('printR').addEventListener('click', function () { window.print(); });
+  function doPrint() { try { window.focus(); window.print(); } catch (e) { } }
+  $('printR').addEventListener('click', function () {
+    /* Inside an embedded preview or in-app browser, print is often blocked: open the page in its own tab and print there. */
+    var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    if (framed) { var u = location.href + (location.search ? '&' : '?') + 'print=1'; var w = window.open(u, '_blank'); if (w) return; }
+    doPrint();
+  });
+  if (qp.get('print') === '1') setTimeout(doPrint, 600);
   if (navigator.share) { $('natR').hidden = false; $('natR').addEventListener('click', function () { navigator.share({ title: document.title, text: last }).catch(function () { }); }); }
   calc();
 })();
