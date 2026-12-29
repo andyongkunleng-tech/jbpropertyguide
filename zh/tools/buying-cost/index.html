@@ -27,6 +27,7 @@
 </div></header>
 <main>
 <style>
+#cc .fld label{justify-content:flex-end}
 #cc .seg{display:flex;flex-wrap:wrap;gap:8px}
 #cc .cbx{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
 #cc .cbx input{width:20px;height:20px;accent-color:var(--navy)}
@@ -56,11 +57,11 @@
 <p class="lead" style="max-width:760px"><span class="L-zh">买房前一次算清楚要准备多少钱：首期、每月供款、律师费、印花税、估价费和土地局费用。算好可以一键分享。</span></p></div>
 <div class="tool" id="cc">
 <div class="in">
-<div class="fld"><label><span class="L-zh">房价 (RM)</span><input inputmode="numeric" autocomplete="off" id="price" type="text" data-money="" value="500000"/></label><label><span class="L-zh">银行估价 / 市价 (RM)，可不填</span><input inputmode="numeric" autocomplete="off" id="value" type="text" data-money="" value=""/></label><label><span class="L-zh">利率 (%)</span><input id="rate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label><label><span class="L-zh">贷款年限（年）</span><input id="years" inputmode="decimal" max="35" min="5" step="1" type="number" value="35"/></label><label><span class="L-zh">其他费用 (RM)，可不填</span><input inputmode="numeric" autocomplete="off" id="misc" type="text" data-money="" value="0"/></label></div>
+<div class="fld"><label><span class="L-zh">房价 (RM)</span><input inputmode="numeric" autocomplete="off" id="price" type="text" data-money="" value="500000"/></label><label><span class="L-zh">银行估价 (RM)，可不填</span><input inputmode="numeric" autocomplete="off" id="value" type="text" data-money="" value=""/></label><label><span class="L-zh">利率 (%)</span><input id="rate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label><label><span class="L-zh">贷款年限（年）</span><input id="years" inputmode="decimal" max="35" min="5" step="1" type="number" value="35"/></label></div>
 <div><div style="font-size:14px;margin-bottom:8px"><span class="L-zh">贷款比例</span></div>
 <input id="margin" type="hidden" value="90"/>
 <div class="seg" id="mSeg"><button class="chip" data-m="70" type="button">70%</button><button class="chip" data-m="80" type="button">80%</button><button class="chip" data-m="90" type="button">90%</button><button class="chip" data-m="100" type="button">100% <span class="L-zh">（RM50 万以下）</span></button></div>
-<div class="fld" style="margin-top:12px"><label><span class="L-zh">或填顾客想付的首期 (RM)，可不填</span><input inputmode="numeric" autocomplete="off" id="dp" type="text" data-money="" value=""/></label></div>
+<div class="fld" style="margin-top:12px"><label><span class="L-zh">或填首期金额 (RM)，可不填</span><input inputmode="numeric" autocomplete="off" id="dp" type="text" data-money="" value=""/></label><label><span class="L-zh">其他费用 (RM)，可不填</span><input inputmode="numeric" autocomplete="off" id="misc" type="text" data-money="" value="0"/></label></div>
 <p class="fine" hidden="" id="dpWarn" style="margin:8px 0 0;color:#B5523B"><span class="L-zh">这个首期等于贷款超过房价 90%，银行很少批（100% 一般只限 RM50 万以下的房子）。</span></p>
 <p class="fine" hidden="" id="mWarn" style="margin:8px 0 0;color:#B5523B"><span class="L-zh">100% 贷款一般只有 RM50 万以下的房子比较有机会批；RM50 万以上非常难。</span></p></div>
 <label class="cbx"><input id="first" type="checkbox"/> <span class="L-zh">首购屋（马来西亚公民）</span></label>

@@ -26,6 +26,7 @@
 </div></header>
 <main>
 <style>
+#cc .fld label{justify-content:flex-end}
 #cc .seg{display:flex;flex-wrap:wrap;gap:8px}
 #cc .cbx{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
 #cc .cbx input{width:20px;height:20px;accent-color:var(--navy)}
@@ -55,11 +56,11 @@
 <p class="lead" style="max-width:760px"><span class="L-en">See every ringgit you need before you buy: down payment, monthly instalment, lawyer fees, stamp duty, valuation and land office fees. Share the result with one tap.</span></p></div>
 <div class="tool" id="cc">
 <div class="in">
-<div class="fld"><label><span class="L-en">Property price (RM)</span><input inputmode="numeric" autocomplete="off" id="price" type="text" data-money="" value="500000"/></label><label><span class="L-en">Bank valuation / market value (RM), optional</span><input inputmode="numeric" autocomplete="off" id="value" type="text" data-money="" value=""/></label><label><span class="L-en">Interest rate (%)</span><input id="rate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label><label><span class="L-en">Loan tenure (years)</span><input id="years" inputmode="decimal" max="35" min="5" step="1" type="number" value="35"/></label><label><span class="L-en">Other costs (RM), optional</span><input inputmode="numeric" autocomplete="off" id="misc" type="text" data-money="" value="0"/></label></div>
+<div class="fld"><label><span class="L-en">Property price (RM)</span><input inputmode="numeric" autocomplete="off" id="price" type="text" data-money="" value="500000"/></label><label><span class="L-en">Bank valuation (RM), optional</span><input inputmode="numeric" autocomplete="off" id="value" type="text" data-money="" value=""/></label><label><span class="L-en">Interest rate (%)</span><input id="rate" inputmode="decimal" min="0" step="0.05" type="number" value="4.2"/></label><label><span class="L-en">Loan tenure (years)</span><input id="years" inputmode="decimal" max="35" min="5" step="1" type="number" value="35"/></label></div>
 <div><div style="font-size:14px;margin-bottom:8px"><span class="L-en">Loan margin</span></div>
 <input id="margin" type="hidden" value="90"/>
 <div class="seg" id="mSeg"><button class="chip" data-m="70" type="button">70%</button><button class="chip" data-m="80" type="button">80%</button><button class="chip" data-m="90" type="button">90%</button><button class="chip" data-m="100" type="button">100% <span class="L-en">(up to RM500k)</span></button></div>
-<div class="fld" style="margin-top:12px"><label><span class="L-en">Or type the down payment the buyer wants to pay (RM), optional</span><input inputmode="numeric" autocomplete="off" id="dp" type="text" data-money="" value=""/></label></div>
+<div class="fld" style="margin-top:12px"><label><span class="L-en">Or down payment (RM), optional</span><input inputmode="numeric" autocomplete="off" id="dp" type="text" data-money="" value=""/></label><label><span class="L-en">Other costs (RM), optional</span><input inputmode="numeric" autocomplete="off" id="misc" type="text" data-money="" value="0"/></label></div>
 <p class="fine" hidden="" id="dpWarn" style="margin:8px 0 0;color:#B5523B"><span class="L-en">This down payment means a loan above 90% of the price, which banks rarely approve (100% only for homes up to RM500,000).</span></p>
 <p class="fine" hidden="" id="mWarn" style="margin:8px 0 0;color:#B5523B"><span class="L-en">A 100% loan is usually only possible for homes up to RM500,000. Above that it is very hard to get.</span></p></div>
 <label class="cbx"><input id="first" type="checkbox"/> <span class="L-en">First home, Malaysian buyer</span></label>
