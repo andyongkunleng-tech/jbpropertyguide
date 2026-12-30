@@ -121,7 +121,7 @@
   var keys = { price: 'p', value: 'v', margin: 'm', dp: 'd', rate: 'r', years: 'y', misc: 'o', first: 'f' };
   ids.forEach(function (k) { if (qp.get(keys[k])) $(k).value = qp.get(keys[k]); });
   cks.forEach(function (k) { if (qp.get(keys[k]) === '1') $(k).checked = true; });
-  var last = '';
+  var last = '', link = '';
   function calc() {
     var P = Math.max(0, num('price', 0)), M = Math.min(100, Math.max(0, num('margin', 90))), R = Math.max(0, num('rate', 4.2)), Y = Math.min(35, Math.max(5, num('years', 35))), O = Math.max(0, num('misc', 0));
     var first = $('first').checked, foreign = false;
@@ -165,7 +165,7 @@
     var q = new URLSearchParams();
     ids.forEach(function (k) { var v = $(k).value; if (v !== '' && !(k === 'misc' && +v === 0)) q.set(keys[k], v); });
     cks.forEach(function (k) { if ($(k).checked) q.set(keys[k], '1'); });
-    var url = location.origin + location.pathname + '?' + q.toString();
+    var cl = document.querySelector('link[rel=canonical]'), url = (cl ? cl.href : location.origin + location.pathname) + '?' + q.toString(); link = url;
     try { history.replaceState(null, '', '?' + q.toString()); } catch (e) { }
     var who = first ? T('first home', '首购屋') : '';
     var sum = [T('JB home buying cost estimate', '新山买房费用估算') + (who ? ' (' + who + ')' : ''),
@@ -183,18 +183,11 @@
   document.getElementById('cc').addEventListener('change', calc);
   $('copyR').addEventListener('click', function () {
     var b = this, done = function () { var t = b.textContent; b.textContent = T('Copied ✓', '已复制 ✓'); setTimeout(function () { b.textContent = t; }, 1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(last).then(done, function () { prompt('', last); });
-    else { prompt('', last); }
+    jbCopy(last, done);
   });
-  function doPrint() { try { window.focus(); window.print(); } catch (e) { } }
-  $('printR').addEventListener('click', function () {
-    /* Inside an embedded preview or in-app browser, print is often blocked: open the page in its own tab and print there. */
-    var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
-    if (framed) { var u = location.href + (location.search ? '&' : '?') + 'print=1'; var w = window.open(u, '_blank'); if (w) return; }
-    doPrint();
-  });
-  if (qp.get('print') === '1') setTimeout(doPrint, 600);
-  if (navigator.share) { $('natR').hidden = false; $('natR').addEventListener('click', function () { navigator.share({ title: document.title, text: last }).catch(function () { }); }); }
+  $('printR').addEventListener('click', function () { jbPrint(link + '&print=1'); });
+  if (qp.get('print') === '1') window.addEventListener('load', function () { setTimeout(function () { jbPrint(link + '&print=1'); }, 600); });
+  $('natR').hidden = false; $('natR').addEventListener('click', function () { jbShare({ title: document.title, text: last, url: link }); });
   calc();
 })();
 </script></main>
@@ -220,7 +213,7 @@
 </div></footer>
 <a aria-label="WhatsApp Andy" class="fwa" href="https://wa.me/60163200525?text=Hi%20Andy%2C%20I%20would%20like%20to%20ask%20about%20Johor%20Bahru%20property.%20%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E6%96%B0%E5%B1%B1%E6%88%BF%E4%BA%A7%E3%80%82" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="22" viewbox="0 0 24 24" width="22"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"></path></svg><span>WhatsApp Andy</span></a>
 <div aria-label="Photo viewer" class="lb" hidden="" id="lb" role="dialog"><div class="lbbg"></div><img alt=""/><button aria-label="Close" class="lbx" type="button">×</button><span class="lbc"></span><button aria-label="Previous" class="lbn lbp" type="button">‹</button><button aria-label="Next" class="lbn lbx2" type="button">›</button></div>
-<script defer="" src="/assets/site.js?v=e09e861f"></script>
+<script defer="" src="/assets/site.js?v=e621506d"></script>
 <script defer="" src="/assets/home.js?v=ab1c54de"></script>
 <script>(function(){var D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
 function fmt(s){s=String(s==null?'':s).replace(/[^\d.]/g,'');var p=s.split('.'),i=p.shift().replace(/^0+(?=\d)/,''),d=p.join('');return i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(s.indexOf('.')>=0?'.'+d:'');}

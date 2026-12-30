@@ -33,7 +33,76 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans SC',system-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link href="/assets/share.css?v=70b96954" rel="stylesheet"/><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-6C1814VZQ1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6C1814VZQ1");</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsja8co1xp");</script>
-<link href="https://jbpropertyguide.com/tools/loan-calculator/" hreflang="en" rel="alternate"/><link href="https://jbpropertyguide.com/zh/tools/loan-calculator/" hreflang="zh-Hans" rel="alternate"/><link href="https://jbpropertyguide.com/tools/loan-calculator/" hreflang="x-default" rel="alternate"/></head>
+<script>/* Share, copy and print helpers. They never fail silently: when the browser blocks its own share,
+   copy or print window (embedded previews, in-app browsers, some desktops), a panel on the page opens instead. */
+(function () {
+  var zh = /^zh/i.test(document.documentElement.lang || ''), T = function (en, z) { return zh ? z : en; };
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Line\/|TikTok|musical_ly|Bytedance|XiaoHongShu|discover\//i.test(navigator.userAgent);
+  var CSS = '.jbs{position:fixed;inset:0;z-index:9999;background:rgba(6,28,20,.62);display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '.jbs *{box-sizing:border-box}.jbs .jx{background:#fff;color:#0B3B2C;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;padding:22px;font-size:15px;line-height:1.6;text-align:left}' +
+    '.jbs .jh{display:flex;justify-content:space-between;align-items:center;gap:12px}.jbs .jh b{font-size:19px;line-height:1.35;color:#0B3B2C}.jbs .x{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:none;color:#0B3B2C;font-size:26px;line-height:1;cursor:pointer}' +
+    '.jbs p{margin:8px 0 0;color:#4A5B53}.jbs textarea{display:block;width:100%;margin:14px 0 0;padding:12px;border:1px solid #CFCABD;border-radius:10px;background:#F8F6F1;color:#0B3B2C;font:inherit;font-size:16px;line-height:1.5;resize:vertical}' +
+    '.jbs .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.jbs .gr a,.jbs .gr button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border:0;border-radius:10px;font:inherit;font-weight:600;text-decoration:none;text-align:center;cursor:pointer;color:#fff;background:#0B3B2C}' +
+    '.jbs .gr .full{grid-column:1/-1}.jbs .gr .w{background:#147A3D}.jbs .gr .f{background:#1864D0}.jbs .gr .t{background:#126C99}.jbs .gr .g{background:#C9A96E;color:#0B3B2C}.jbs a:focus-visible,.jbs button:focus-visible,.jbs textarea:focus-visible{outline:3px solid #C9A96E;outline-offset:2px}@media print{.jbs{display:none!important}}';
+  function panel(o) {
+    var old = document.querySelector('.jbs'); if (old) old.remove();
+    if (!document.getElementById('jbs-css')) { var st = document.createElement('style'); st.id = 'jbs-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var back = document.activeElement, w = document.createElement('div'); w.className = 'jbs'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', o.title);
+    w.innerHTML = '<div class="jx"><div class="jh"><b></b><button type="button" class="x">×</button></div><p></p><textarea readonly></textarea><div class="gr"></div></div>';
+    w.querySelector('b').textContent = o.title; w.querySelector('.x').setAttribute('aria-label', T('Close', '关闭'));
+    var p = w.querySelector('p'); if (o.note) p.textContent = o.note; else p.remove();
+    var ta = w.querySelector('textarea'); ta.value = o.text; ta.rows = Math.min(8, Math.max(2, o.text.split('\n').length + 1)); ta.setAttribute('aria-label', T('Text to share', '要分享的内容'));
+    var g = w.querySelector('.gr');
+    o.links.forEach(function (l) { var a = document.createElement('a'); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener'; a.className = l[2]; a.textContent = l[0]; g.appendChild(a); });
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'full jbs-copy' + (o.links.length ? ' g' : ''); c.textContent = o.copyLabel || T('Copy', '复制'); g.appendChild(c);
+    function close() { w.remove(); document.removeEventListener('keydown', key, true); if (back && back.focus) back.focus(); }
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      if (e.key === 'Tab') { var f = w.querySelectorAll('a,button,textarea'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } }
+    w.querySelector('.x').addEventListener('click', close);
+    w.addEventListener('click', function (e) { if (e.target === w) close(); });
+    c.addEventListener('click', function () { var t = c.textContent; write(o.copy || o.text, ta).then(function (ok) {
+      if (!ok) { ta.focus(); ta.select(); }
+      c.textContent = ok ? T('Copied ✓', '已复制 ✓') : T('Text selected: press and hold, then Copy', '已选取文字，请长按再复制'); setTimeout(function () { c.textContent = t; }, 2200); }); });
+    document.addEventListener('keydown', key, true); document.body.appendChild(w); w.querySelector('.x').focus();
+  }
+  /* copy text; resolves true or false, never hangs */
+  function write(text, host) {
+    function legacy() {
+      var ta = document.createElement('textarea'), act = document.activeElement, ok = false; ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';
+      (host ? host.parentNode : document.body).appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { } ta.remove(); if (act && act.focus) act.focus(); return ok;
+    }
+    return new Promise(function (res) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return res(legacy());
+      var over = false, end = function (v) { if (!over) { over = true; res(v); } };
+      setTimeout(function () { if (!over) end(legacy()); }, 900);
+      try { navigator.clipboard.writeText(text).then(function () { end(true); }, function () { if (!over) end(legacy()); }); } catch (e) { end(legacy()); }
+    });
+  }
+  function sharePanel(o) {
+    var text = (o.text || o.title || '').trim(), all = text.indexOf(o.url) >= 0 ? text : text + (text.indexOf('\n') >= 0 ? '\n\n' : ' ') + o.url, enc = encodeURIComponent;
+    panel({ title: o.head || T('Share', '分享给朋友'), text: all, copyLabel: T('Copy text and link', '复制文字和链接'), links: [
+      ['WhatsApp', 'https://wa.me/?text=' + enc(all), 'w full'],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(o.url), 'f'],
+      ['Telegram', 'https://t.me/share/url?url=' + enc(o.url) + '&text=' + enc(text.replace(o.url, '').trim()), 't']] });
+  }
+  window.jbShare = function (o) {
+    var phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (!phone || framed || inApp || !navigator.share) return sharePanel(o);
+    try { navigator.share({ title: o.title, text: o.text || o.title, url: (o.text || '').indexOf(o.url) >= 0 ? undefined : o.url }).catch(function (e) { if (!e || e.name !== 'AbortError') sharePanel(o); }); } catch (e) { sharePanel(o); }
+  };
+  window.jbCopy = function (text, done) {
+    write(text).then(function (ok) { if (ok) { if (done) done(); } else panel({ title: T('Copy this', '复制这段内容'), text: text, links: [] }); });
+  };
+  window.jbPrint = function (url) {
+    if (!framed && !inApp) { try { window.focus(); window.print(); } catch (e) { } return; }
+    panel({ title: T('Print / save PDF', '打印 / 存 PDF'), copy: url, text: url, copyLabel: T('Copy link', '复制链接'),
+      note: inApp && !framed ? T('This app cannot print. Tap the menu at the top corner and choose "Open in browser", or copy the link and open it in Chrome or Safari.', '这个 App 不能打印。请按右上角的菜单，选「在浏览器打开」；或复制链接，用 Chrome 或 Safari 打开。')
+        : T('Printing is blocked in this preview. Open the page in your browser and the print window appears by itself.', '预览里不能直接打印。请按下面的按钮在浏览器打开，打印窗口会自动出现。'),
+      links: [[T('Open in browser and print', '在浏览器打开并打印'), url, 'full w']] });
+  };
+})();
+</script><link href="https://jbpropertyguide.com/tools/loan-calculator/" hreflang="en" rel="alternate"/><link href="https://jbpropertyguide.com/zh/tools/loan-calculator/" hreflang="zh-Hans" rel="alternate"/><link href="https://jbpropertyguide.com/tools/loan-calculator/" hreflang="x-default" rel="alternate"/></head>
 <body class="">
 <style>
 .top{background:var(--navy);color:#fff}
@@ -130,7 +199,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans SC',system-
 </div>
 <div class="rows" id="rows"></div>
 <div class="acts">
-<a class="btn g" href="#" id="waRes" rel="noopener" target="_blank">Ask Andy to check with banks</a><a class="btn o" href="/new-launch/">See homes on JB Property Guide</a>
+<a class="btn g" href="#" id="waRes" rel="noopener" target="_blank">Ask Andy to check with banks</a><button class="btn o" id="sendRes" type="button">Send this result</button><a class="btn o" href="/new-launch/">See homes on JB Property Guide</a>
 </div>
 <div class="share on-dark"><span class="sl">Share this calculator</span><div class="sbs"><a aria-label="Share on WhatsApp" class="sb swa" href="#" id="shWa" rel="noopener" target="_blank" title="WhatsApp"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"></path></svg></a><a aria-label="Share on Facebook" class="sb sfb" href="#" id="shFb" rel="noopener" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="currentColor"></path></svg></a><a aria-label="Share on Telegram" class="sb stg" href="https://t.me/share/url?url=https://jbpropertyguide.com/tools/loan-calculator/&amp;text=%E6%96%B0%E5%B1%B1%E5%85%8D%E8%B4%B9%E8%B4%B7%E6%AC%BE%E8%AE%A1%E7%AE%97%E6%9C%BA" rel="noopener" target="_blank" title="Telegram"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"></path></svg></a><button aria-label="Copy link" class="sb scp" id="copy" title="Copy link" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></button><button aria-label="More ways to share" class="sb sn" hidden="" id="shNative" title="More" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg></button></div></div>
 <p class="note" id="copied" role="status"></p>
@@ -188,7 +257,7 @@ function calc() {
     const price = num('price'), loan = price * st.mar; newInst = pmt(loan, rate, maxYrs);
     d = inc ? (com + newInst) / inc : 0;
     k = 'Your DSR · 你的 DSR'; big = null;
-    sub = 'On ' + rm(price) + ' · ' + Math.round(st.mar * 100) + '% loan · ' + maxYrs + ' years · ' + rate + '%';
+    sub = ZHL ? '房价 ' + rm(price) + ' · ' + Math.round(st.mar * 100) + '% 贷款 · ' + maxYrs + ' 年 · ' + rate + '%' : 'On ' + rm(price) + ' · ' + Math.round(st.mar * 100) + '% loan · ' + maxYrs + ' years · ' + rate + '%';
     rows.push(['Loan amount · 贷款额', rm(loan)], ['New monthly instalment · 新房贷月供', rm(newInst)], ['All loans per month · 每月总供款', rm(com + newInst)], ['Income needed for 60% DSR · 60% DSR 所需收入', rm((com + newInst) / 0.6)]);
     msg = '您好 Andy，我用了新山房贷计算器检查 DSR：\n房价：' + rm(price) + '\n每月净收入：' + rm(inc) + '\n现有每月贷款：' + rm(com) + '\nDSR：' + Math.round(d * 100) + '%\n想请您帮我看看能不能批，谢谢！';
   } else {
@@ -196,7 +265,7 @@ function calc() {
     const loan = price * (1 - dp / 100); newInst = pmt(loan, rate, yrs);
     const total = newInst * yrs * 12;
     k = 'Monthly instalment · 每月供款'; big = newInst;
-    sub = rm(loan) + ' loan · ' + yrs + ' years · ' + rate + '%';
+    sub = ZHL ? '贷款 ' + rm(loan) + ' · ' + yrs + ' 年 · ' + rate + '%' : rm(loan) + ' loan · ' + yrs + ' years · ' + rate + '%';
     rows.push(['Down payment · 首期', rm(price - loan)], ['Total interest · 总利息', rm(total - loan)], ['Total repayment · 总还款', rm(total)], ['Income needed for 60% DSR · 60% DSR 所需收入', rm((com + newInst) / 0.6)]);
     d = inc ? (com + newInst) / inc : 0;
     msg = '您好 Andy，我用了新山房贷计算器：\n房价：' + rm(price) + '\n首期：' + dp + '%\n每月供款：约 ' + rm(newInst) + '（' + yrs + ' 年，' + rate + '%）\n想了解更多，谢谢！';
@@ -241,9 +310,15 @@ const shareUrl = () => 'https://jbpropertyguide.com/tools/loan-calculator/';
 const shareText = '新山房贷计算器：1 分钟算出我能贷多少、DSR 过不过、每月供多少 👉 ';
 $('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + shareUrl());
 $('shFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl());
-$('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(shareUrl()); $('copied').textContent = 'Link copied · 连结已复制'; }
-  catch (e) { $('copied').textContent = 'Copy this link · 复制这个连结：' + shareUrl(); }
+$('copy').addEventListener('click', () => { jbCopy(shareUrl(), () => { $('copy').classList.add('ok'); setTimeout(() => $('copy').classList.remove('ok'), 2000); }); });
+$('shNative').hidden = false;
+$('shNative').addEventListener('click', () => jbShare({ title: document.title, text: ZHL ? shareText.trim() : 'JB home loan calculator: how much you can borrow, your DSR and monthly instalment in 1 minute', url: shareUrl() }));
+$('sendRes').addEventListener('click', () => {
+  const tx = (el) => (el && !el.classList.contains('hide') ? el.textContent.trim() : ''), L = [ZHL ? '新山房贷估算' : 'JB home loan estimate', tx($('rK')) + (ZHL ? '：' : ': ') + tx($('rBig')), tx($('rSub'))];
+  document.querySelectorAll('#rows .row').forEach(r => L.push(r.children[0].textContent.trim() + (ZHL ? '：' : ': ') + r.children[1].textContent.trim()));
+  if (tx($('rVerdict'))) L.push(tx($('rVerdict')));
+  L.push(ZHL ? '（只供参考，以银行批准为准）' : '(Estimate only, subject to bank approval)', '', (ZHL ? '自己算算看：' : 'Try it yourself: ') + shareUrl() + (st.tab === 'afford' ? '' : '#' + st.tab), ZHL ? 'Andy Ong 老王（PropNex）· WhatsApp 016-320 0525' : 'Andy Ong (PropNex) · WhatsApp 016-320 0525');
+  jbShare({ head: ZHL ? '把结果发给别人' : 'Send this result', title: document.title, text: L.filter((x, i) => x || i > 3).join('\n'), url: shareUrl() });
 });
 
 try { const qp = new URLSearchParams(location.search), pq = parseFloat(qp.get('price')); if (pq > 0) $('price').value = pq; } catch (e) {}
@@ -251,7 +326,6 @@ paintSeg();
 setTab(location.hash.slice(1));
 }
 </script>
-<script>(function(){var b=document.getElementById('shNative');if(b&&navigator.share){b.hidden=false;b.onclick=function(){navigator.share({title:document.title,text:'新山房贷计算器：1 分钟算出我能贷多少、DSR 过不过、每月供多少 👉',url:'https://jbpropertyguide.com/tools/loan-calculator/'}).catch(function(){});};}var c=document.getElementById('copy');if(c){c.addEventListener('click',function(){c.classList.add('ok');setTimeout(function(){c.classList.remove('ok');},2000);});}})();</script>
 <script>{const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 /* ---------- language: switch + dynamic text ---------- */
 const LANG = document.documentElement.lang.indexOf('zh') === 0 ? 'zh' : 'en';
@@ -345,8 +419,11 @@ $$('form[data-lead]').forEach((f) => {
       (zh ? '项目：' : 'Project: ') + proj, (zh ? '我想要：' : 'I would like: ') + sel('want')];
     if (sel('budget')) lines.push((zh ? '预算：' : 'Budget: ') + sel('budget'));
     lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
-    window.open('https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-    msg.textContent = zh ? '已为你打开 WhatsApp，按「发送」就能把资料传给 Andy。' : 'WhatsApp has opened with your details. Tap Send to reach Andy.';
+    const to = 'https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n'));
+    try { window.open(to, '_blank', 'noopener'); } catch (e) {}
+    msg.textContent = zh ? '资料准备好了，在 WhatsApp 按「发送」就能传给 Andy。' : 'Your details are ready. Tap Send in WhatsApp to reach Andy.';
+    const again = document.createElement('a'); again.href = to; again.target = '_blank'; again.rel = 'noopener'; again.style.cssText = 'display:inline-block;padding:10px 0;font-weight:700;text-decoration:underline;color:inherit';
+    again.textContent = zh ? 'WhatsApp 没有打开？按这里' : 'WhatsApp did not open? Tap here'; msg.append(document.createElement('br'), again);
   });
 });
 

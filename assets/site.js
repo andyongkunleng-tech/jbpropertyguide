@@ -1,3 +1,72 @@
+/* Share, copy and print helpers. They never fail silently: when the browser blocks its own share,
+   copy or print window (embedded previews, in-app browsers, some desktops), a panel on the page opens instead. */
+(function () {
+  var zh = /^zh/i.test(document.documentElement.lang || ''), T = function (en, z) { return zh ? z : en; };
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Line\/|TikTok|musical_ly|Bytedance|XiaoHongShu|discover\//i.test(navigator.userAgent);
+  var CSS = '.jbs{position:fixed;inset:0;z-index:9999;background:rgba(6,28,20,.62);display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '.jbs *{box-sizing:border-box}.jbs .jx{background:#fff;color:#0B3B2C;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;padding:22px;font-size:15px;line-height:1.6;text-align:left}' +
+    '.jbs .jh{display:flex;justify-content:space-between;align-items:center;gap:12px}.jbs .jh b{font-size:19px;line-height:1.35;color:#0B3B2C}.jbs .x{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:none;color:#0B3B2C;font-size:26px;line-height:1;cursor:pointer}' +
+    '.jbs p{margin:8px 0 0;color:#4A5B53}.jbs textarea{display:block;width:100%;margin:14px 0 0;padding:12px;border:1px solid #CFCABD;border-radius:10px;background:#F8F6F1;color:#0B3B2C;font:inherit;font-size:16px;line-height:1.5;resize:vertical}' +
+    '.jbs .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.jbs .gr a,.jbs .gr button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border:0;border-radius:10px;font:inherit;font-weight:600;text-decoration:none;text-align:center;cursor:pointer;color:#fff;background:#0B3B2C}' +
+    '.jbs .gr .full{grid-column:1/-1}.jbs .gr .w{background:#147A3D}.jbs .gr .f{background:#1864D0}.jbs .gr .t{background:#126C99}.jbs .gr .g{background:#C9A96E;color:#0B3B2C}.jbs a:focus-visible,.jbs button:focus-visible,.jbs textarea:focus-visible{outline:3px solid #C9A96E;outline-offset:2px}@media print{.jbs{display:none!important}}';
+  function panel(o) {
+    var old = document.querySelector('.jbs'); if (old) old.remove();
+    if (!document.getElementById('jbs-css')) { var st = document.createElement('style'); st.id = 'jbs-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var back = document.activeElement, w = document.createElement('div'); w.className = 'jbs'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', o.title);
+    w.innerHTML = '<div class="jx"><div class="jh"><b></b><button type="button" class="x">×</button></div><p></p><textarea readonly></textarea><div class="gr"></div></div>';
+    w.querySelector('b').textContent = o.title; w.querySelector('.x').setAttribute('aria-label', T('Close', '关闭'));
+    var p = w.querySelector('p'); if (o.note) p.textContent = o.note; else p.remove();
+    var ta = w.querySelector('textarea'); ta.value = o.text; ta.rows = Math.min(8, Math.max(2, o.text.split('\n').length + 1)); ta.setAttribute('aria-label', T('Text to share', '要分享的内容'));
+    var g = w.querySelector('.gr');
+    o.links.forEach(function (l) { var a = document.createElement('a'); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener'; a.className = l[2]; a.textContent = l[0]; g.appendChild(a); });
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'full jbs-copy' + (o.links.length ? ' g' : ''); c.textContent = o.copyLabel || T('Copy', '复制'); g.appendChild(c);
+    function close() { w.remove(); document.removeEventListener('keydown', key, true); if (back && back.focus) back.focus(); }
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      if (e.key === 'Tab') { var f = w.querySelectorAll('a,button,textarea'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } }
+    w.querySelector('.x').addEventListener('click', close);
+    w.addEventListener('click', function (e) { if (e.target === w) close(); });
+    c.addEventListener('click', function () { var t = c.textContent; write(o.copy || o.text, ta).then(function (ok) {
+      if (!ok) { ta.focus(); ta.select(); }
+      c.textContent = ok ? T('Copied ✓', '已复制 ✓') : T('Text selected: press and hold, then Copy', '已选取文字，请长按再复制'); setTimeout(function () { c.textContent = t; }, 2200); }); });
+    document.addEventListener('keydown', key, true); document.body.appendChild(w); w.querySelector('.x').focus();
+  }
+  /* copy text; resolves true or false, never hangs */
+  function write(text, host) {
+    function legacy() {
+      var ta = document.createElement('textarea'), act = document.activeElement, ok = false; ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';
+      (host ? host.parentNode : document.body).appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { } ta.remove(); if (act && act.focus) act.focus(); return ok;
+    }
+    return new Promise(function (res) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return res(legacy());
+      var over = false, end = function (v) { if (!over) { over = true; res(v); } };
+      setTimeout(function () { if (!over) end(legacy()); }, 900);
+      try { navigator.clipboard.writeText(text).then(function () { end(true); }, function () { if (!over) end(legacy()); }); } catch (e) { end(legacy()); }
+    });
+  }
+  function sharePanel(o) {
+    var text = (o.text || o.title || '').trim(), all = text.indexOf(o.url) >= 0 ? text : text + (text.indexOf('\n') >= 0 ? '\n\n' : ' ') + o.url, enc = encodeURIComponent;
+    panel({ title: o.head || T('Share', '分享给朋友'), text: all, copyLabel: T('Copy text and link', '复制文字和链接'), links: [
+      ['WhatsApp', 'https://wa.me/?text=' + enc(all), 'w full'],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(o.url), 'f'],
+      ['Telegram', 'https://t.me/share/url?url=' + enc(o.url) + '&text=' + enc(text.replace(o.url, '').trim()), 't']] });
+  }
+  window.jbShare = function (o) {
+    var phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (!phone || framed || inApp || !navigator.share) return sharePanel(o);
+    try { navigator.share({ title: o.title, text: o.text || o.title, url: (o.text || '').indexOf(o.url) >= 0 ? undefined : o.url }).catch(function (e) { if (!e || e.name !== 'AbortError') sharePanel(o); }); } catch (e) { sharePanel(o); }
+  };
+  window.jbCopy = function (text, done) {
+    write(text).then(function (ok) { if (ok) { if (done) done(); } else panel({ title: T('Copy this', '复制这段内容'), text: text, links: [] }); });
+  };
+  window.jbPrint = function (url) {
+    if (!framed && !inApp) { try { window.focus(); window.print(); } catch (e) { } return; }
+    panel({ title: T('Print / save PDF', '打印 / 存 PDF'), copy: url, text: url, copyLabel: T('Copy link', '复制链接'),
+      note: inApp && !framed ? T('This app cannot print. Tap the menu at the top corner and choose "Open in browser", or copy the link and open it in Chrome or Safari.', '这个 App 不能打印。请按右上角的菜单，选「在浏览器打开」；或复制链接，用 Chrome 或 Safari 打开。')
+        : T('Printing is blocked in this preview. Open the page in your browser and the print window appears by itself.', '预览里不能直接打印。请按下面的按钮在浏览器打开，打印窗口会自动出现。'),
+      links: [[T('Open in browser and print', '在浏览器打开并打印'), url, 'full w']] });
+  };
+})();
 {
 const WA = '60163200525';
 const wa = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
@@ -109,11 +178,11 @@ if (DATA) {
       '<a class="sb sfb" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '">' + IC.fb + '</a>' +
       '<a class="sb stg" target="_blank" rel="noopener" aria-label="Share on Telegram" title="Telegram" href="https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(SH[k][0]) + '">' + IC.tg + '</a>' +
       '<button type="button" class="sb scp" aria-label="Copy link" title="Copy link · 复制链接">' + IC.link + '</button>' +
-      (navigator.share ? '<button type="button" class="sb sn" aria-label="More ways to share" title="More · 更多">' + IC.share + '</button>' : '') + '</div>';
+      '<button type="button" class="sb sn" aria-label="More ways to share" title="More · 更多">' + IC.share + '</button></div>';
     el.appendChild(bar);
-    const n = $('.sn', bar); if (n) n.addEventListener('click', () => { navigator.share({ title: SH[k][1], text: SH[k][0], url }).catch(() => {}); });
+    $('.sn', bar).addEventListener('click', () => jbShare({ title: SH[k][1], text: SH[k][document.documentElement.lang.indexOf('zh') === 0 ? 0 : 1], url }));
     $('.scp', bar).addEventListener('click', (ev) => { const b = ev.currentTarget; const done = () => { okIcon(b); };
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('Copy link', url)); else prompt('Copy link', url); });
+      jbCopy(url, done); });
   });
 
   /* quiz */
@@ -265,8 +334,8 @@ if (rv) {
 }
 
 /* ---------- generic share / copy ---------- */
-$$('[data-copy]').forEach(b => b.addEventListener('click', () => { const u = b.dataset.copy; const done = () => { okIcon(b); }; if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, () => prompt('Copy link', u)); else prompt('Copy link', u); }));
-$$('[data-share]').forEach(b => { if (navigator.share) { b.hidden = false; b.addEventListener('click', () => navigator.share({ title: b.dataset.title, url: b.dataset.share }).catch(() => {})); } });
+$$('[data-copy]').forEach(b => b.addEventListener('click', () => { const u = b.dataset.copy; const done = () => { okIcon(b); }; jbCopy(u, done); }));
+$$('[data-share]').forEach(b => { b.hidden = false; b.addEventListener('click', () => jbShare({ title: b.dataset.title, text: b.dataset.title, url: b.dataset.share })); });
 
 /* ---------- language: switch + dynamic text ---------- */
 const LANG = document.documentElement.lang.indexOf('zh') === 0 ? 'zh' : 'en';
@@ -360,8 +429,11 @@ $$('form[data-lead]').forEach((f) => {
       (zh ? '项目：' : 'Project: ') + proj, (zh ? '我想要：' : 'I would like: ') + sel('want')];
     if (sel('budget')) lines.push((zh ? '预算：' : 'Budget: ') + sel('budget'));
     lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
-    window.open('https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-    msg.textContent = zh ? '已为你打开 WhatsApp，按「发送」就能把资料传给 Andy。' : 'WhatsApp has opened with your details. Tap Send to reach Andy.';
+    const to = 'https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n'));
+    try { window.open(to, '_blank', 'noopener'); } catch (e) {}
+    msg.textContent = zh ? '资料准备好了，在 WhatsApp 按「发送」就能传给 Andy。' : 'Your details are ready. Tap Send in WhatsApp to reach Andy.';
+    const again = document.createElement('a'); again.href = to; again.target = '_blank'; again.rel = 'noopener'; again.style.cssText = 'display:inline-block;padding:10px 0;font-weight:700;text-decoration:underline;color:inherit';
+    again.textContent = zh ? 'WhatsApp 没有打开？按这里' : 'WhatsApp did not open? Tap here'; msg.append(document.createElement('br'), again);
   });
 });
 
