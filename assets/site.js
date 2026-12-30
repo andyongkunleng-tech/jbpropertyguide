@@ -4,6 +4,13 @@
   var zh = /^zh/i.test(document.documentElement.lang || ''), T = function (en, z) { return zh ? z : en; };
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
   var inApp = /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Line\/|TikTok|musical_ly|Bytedance|XiaoHongShu|discover\//i.test(navigator.userAgent);
+  /* WhatsApp blocks links to jbpropertyguide.com (found 30 Dec 2026, appeal pending), so links that go to WhatsApp,
+     the phone's share menu or the clipboard use the Cloudflare address of the same site.
+     When WhatsApp lifts the block, set ALT to '' and rebuild. */
+  var ALT = 'jbpropertyguide.pages.dev';
+  function alt(t) { return ALT && t ? String(t).replace(/(https?(?::|%3A)(?:\/|%2F){2})(?:www\.)?jbpropertyguide\.com/gi, '$1' + ALT) : t; }
+  function fixWa(e) { var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (a) { var h = a.getAttribute('href'), n = alt(h); if (n !== h) a.setAttribute('href', n); } }
+  ['pointerdown', 'click', 'auxclick', 'contextmenu'].forEach(function (n) { document.addEventListener(n, fixWa, true); });
   var CSS = '.jbs{position:fixed;inset:0;z-index:9999;background:rgba(6,28,20,.62);display:flex;align-items:center;justify-content:center;padding:16px}' +
     '.jbs *{box-sizing:border-box}.jbs .jx{background:#fff;color:#0B3B2C;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;padding:22px;font-size:15px;line-height:1.6;text-align:left}' +
     '.jbs .jh{display:flex;justify-content:space-between;align-items:center;gap:12px}.jbs .jh b{font-size:19px;line-height:1.35;color:#0B3B2C}.jbs .x{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:none;color:#0B3B2C;font-size:26px;line-height:1;cursor:pointer}' +
@@ -46,6 +53,7 @@
   }
   function sharePanel(o) {
     var text = (o.text || o.title || '').trim(), all = text.indexOf(o.url) >= 0 ? text : text + (text.indexOf('\n') >= 0 ? '\n\n' : ' ') + o.url, enc = encodeURIComponent;
+    all = alt(all);
     panel({ title: o.head || T('Share', '分享给朋友'), text: all, copyLabel: T('Copy text and link', '复制文字和链接'), links: [
       ['WhatsApp', 'https://wa.me/?text=' + enc(all), 'w full'],
       ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(o.url), 'f'],
@@ -54,9 +62,10 @@
   window.jbShare = function (o) {
     var phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     if (!phone || framed || inApp || !navigator.share) return sharePanel(o);
-    try { navigator.share({ title: o.title, text: o.text || o.title, url: (o.text || '').indexOf(o.url) >= 0 ? undefined : o.url }).catch(function (e) { if (!e || e.name !== 'AbortError') sharePanel(o); }); } catch (e) { sharePanel(o); }
+    try { navigator.share({ title: o.title, text: alt(o.text || o.title), url: (o.text || '').indexOf(o.url) >= 0 ? undefined : alt(o.url) }).catch(function (e) { if (!e || e.name !== 'AbortError') sharePanel(o); }); } catch (e) { sharePanel(o); }
   };
   window.jbCopy = function (text, done) {
+    text = alt(text);
     write(text).then(function (ok) { if (ok) { if (done) done(); } else panel({ title: T('Copy this', '复制这段内容'), text: text, links: [] }); });
   };
   window.jbPrint = function (url) {
