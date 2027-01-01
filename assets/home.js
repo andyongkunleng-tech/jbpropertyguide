@@ -1,7 +1,7 @@
 /* "A little home" corner + nature sounds (no downloads; sound is generated in the browser) */
 (function () {
   if (window.__jbNook) return; window.__jbNook = 1;
-  if (/\/tools\//.test(location.pathname)) return;  /* keep the calculators clean */
+  if (/\/(tools|sell-or-let)\//.test(location.pathname)) return;  /* keep the calculators and the owner form clean */
   var ZH = /^zh/i.test(document.documentElement.lang || '');
   var S = {
     hi: ZH ? '点点我 👋' : 'Tap me 👋',

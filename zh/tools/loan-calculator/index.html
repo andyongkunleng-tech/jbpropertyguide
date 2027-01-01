@@ -417,6 +417,7 @@ document.addEventListener('click', (e) => {
 $$('form[data-lead]').forEach((f) => {
   const zh = location.pathname.indexOf('/zh/') === 0;
   if (f.elements.page) f.elements.page.value = location.href;
+  $$('textarea[data-ph-en]', f).forEach((x) => { x.placeholder = zh ? x.dataset.phZh : x.dataset.phEn; });
   const msg = $('.lmsg', f), btn = $('button[type=submit]', f);
   f.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -424,13 +425,24 @@ $$('form[data-lead]').forEach((f) => {
     const fd = new FormData(f);
     const proj = fd.get('project') || '';
     track('generate_lead', { project: proj, page: location.pathname });
-    const sel = (n) => { const el = f.elements[n]; return el && el.selectedIndex > 0 || (el && n === 'want') ? el.options[el.selectedIndex].text : ''; };
-    const lines = [zh ? '您好 Andy，我是 ' + fd.get('name') + '。' : 'Hi Andy, I am ' + fd.get('name') + '.',
+    const sel = (n) => { const el = f.elements[n]; if (!el || !el.options) return ''; return el && el.selectedIndex > 0 || (el && n === 'want') ? el.options[el.selectedIndex].text : ''; };
+    let lines = [zh ? '您好 Andy，我是 ' + fd.get('name') + '。' : 'Hi Andy, I am ' + fd.get('name') + '.',
       (zh ? '项目：' : 'Project: ') + proj, (zh ? '我想要：' : 'I would like: ') + sel('want')];
     if (sel('budget')) lines.push((zh ? '预算：' : 'Budget: ') + sel('budget'));
     lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
+    if (f.dataset.owner !== undefined) {
+      const w = { sell: zh ? '出售' : 'sell', let: zh ? '出租' : 'rent out', both: zh ? '出售或出租都可以' : 'sell or rent out' }[fd.get('want')];
+      const tt = (fd.get('type') || '').split(' · '), ty = zh ? tt[tt.length - 1] : tt[0];
+      lines = zh ? ['您好 Andy，我是屋主 ' + fd.get('name') + '，在网站填了表格。', '我想：' + w, '产业类型：' + ty, '地点：' + fd.get('area')]
+        : ['Hi Andy, I am ' + fd.get('name') + ', a property owner. I filled in the form on your website.', 'I want to: ' + w, 'Property type: ' + ty, 'Location: ' + fd.get('area')];
+      if ((fd.get('note') || '').trim()) lines.push((zh ? '备注：' : 'Note: ') + fd.get('note').trim());
+      lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
+    }
     const to = 'https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n'));
-    try { window.open(to, '_blank', 'noopener'); } catch (e) {}
+    /* browsers inside Facebook, Instagram, TikTok and other apps often block new windows: open WhatsApp in the same one */
+    const inApp = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview|aweme|xhs|discover\/|MicroMessenger|; wv\)/i.test(navigator.userAgent);
+    let win = null; if (!inApp) { try { win = window.open(to, '_blank'); if (win) win.opener = null; } catch (e) {} }
+    if (!win) setTimeout(() => { location.href = to; }, 150);
     msg.textContent = zh ? '资料准备好了，在 WhatsApp 按「发送」就能传给 Andy。' : 'Your details are ready. Tap Send in WhatsApp to reach Andy.';
     const again = document.createElement('a'); again.href = to; again.target = '_blank'; again.rel = 'noopener'; again.style.cssText = 'display:inline-block;padding:10px 0;font-weight:700;text-decoration:underline;color:inherit';
     again.textContent = zh ? 'WhatsApp 没有打开？按这里' : 'WhatsApp did not open? Tap here'; msg.append(document.createElement('br'), again);
