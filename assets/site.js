@@ -446,13 +446,22 @@ $$('form[data-lead]').forEach((f) => {
         : ['Hi Andy, I am ' + fd.get('name') + ', a property owner. I filled in the form on your website.', 'I want to: ' + w, 'Property type: ' + ty, 'Location: ' + fd.get('area')];
       if ((fd.get('note') || '').trim()) lines.push((zh ? '备注：' : 'Note: ') + fd.get('note').trim());
       lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
+      /* keep a copy in Andy's own Google Form, so the lead is not lost if WhatsApp is never sent */
+      const qs = new URLSearchParams(location.search), ref = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer.replace(/^https?:\/\//, '').split('/')[0] : '';
+      const from = qs.get('utm_source') || (qs.get('ttclid') ? 'TikTok' : qs.get('gclid') ? 'Google' : qs.get('fbclid') ? 'Facebook / Instagram' : '') || ref || 'direct';
+      const own = { 1631600053: fd.get('name'), 1246227114: fd.get('phone'), 182302302: { sell: '出售 Sell', let: '出租 Rent out', both: '都可以 Either' }[fd.get('want')], 650108100: fd.get('type'), 954668882: fd.get('area'), 1811812042: fd.get('note') || '', 1242311646: from + (qs.get('utm_campaign') ? ' · ' + qs.get('utm_campaign') : '') + (zh ? ' (中文)' : ' (EN)') };
+      const body = new URLSearchParams(); Object.keys(own).forEach((k) => body.append('entry.' + k, own[k]));
+      if (!fd.get('bot-field') && f.dataset.sent !== body.toString()) {
+        f.dataset.sent = body.toString();
+        fetch('https://docs.google.com/forms/d/e/1FAIpQLSdasLiKs2optHK7CGzMNahb--xkvfa_8FpwSKxIhOJ4xuLPxA/formResponse', { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(() => { f.dataset.sent = ''; });
+      }
     }
     const to = 'https://wa.me/60163200525?text=' + encodeURIComponent(lines.join('\n'));
     /* browsers inside Facebook, Instagram, TikTok and other apps often block new windows: open WhatsApp in the same one */
     const inApp = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview|aweme|xhs|discover\/|MicroMessenger|; wv\)/i.test(navigator.userAgent);
     let win = null; if (!inApp) { try { win = window.open(to, '_blank'); if (win) win.opener = null; } catch (e) {} }
-    if (!win) setTimeout(() => { location.href = to; }, 150);
-    msg.textContent = zh ? '资料准备好了，在 WhatsApp 按「发送」就能传给 Andy。' : 'Your details are ready. Tap Send in WhatsApp to reach Andy.';
+    if (!win) setTimeout(() => { location.href = to; }, 500);
+    msg.textContent = f.dataset.owner !== undefined ? (zh ? '谢谢，资料已经送出，Andy 会联系你。想快一点，就在 WhatsApp 按「发送」。' : 'Thank you, your details are on their way and Andy will contact you. To reach him sooner, tap Send in WhatsApp.') : zh ? '资料准备好了，在 WhatsApp 按「发送」就能传给 Andy。' : 'Your details are ready. Tap Send in WhatsApp to reach Andy.';
     const again = document.createElement('a'); again.href = to; again.target = '_blank'; again.rel = 'noopener'; again.style.cssText = 'display:inline-block;padding:10px 0;font-weight:700;text-decoration:underline;color:inherit';
     again.textContent = zh ? 'WhatsApp 没有打开？按这里' : 'WhatsApp did not open? Tap here'; msg.append(document.createElement('br'), again);
   });
