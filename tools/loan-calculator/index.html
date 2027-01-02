@@ -416,6 +416,9 @@ document.addEventListener('click', (e) => {
 $$('form[data-lead]').forEach((f) => {
   const zh = location.pathname.indexOf('/zh/') === 0;
   if (f.elements.page) f.elements.page.value = location.href;
+  /* remember which ad the visitor came from, also after switching language */
+  const adQuery = () => { let s = ''; try { s = sessionStorage.getItem('jb-ad') || ''; } catch (e) {} return /utm_source|fbclid|ttclid|gclid/.test(location.search) ? location.search : s || location.search; };
+  if (/utm_source|fbclid|ttclid|gclid/.test(location.search)) { try { sessionStorage.setItem('jb-ad', location.search); } catch (e) {} }
   $$('textarea[data-ph-en]', f).forEach((x) => { x.placeholder = zh ? x.dataset.phZh : x.dataset.phEn; });
   const msg = $('.lmsg', f), btn = $('button[type=submit]', f);
   f.addEventListener('submit', async (ev) => {
@@ -437,7 +440,7 @@ $$('form[data-lead]').forEach((f) => {
       if ((fd.get('note') || '').trim()) lines.push((zh ? '备注：' : 'Note: ') + fd.get('note').trim());
       lines.push((zh ? '我的 WhatsApp：' : 'My WhatsApp: ') + fd.get('phone'));
       /* keep a copy in Andy's own Google Form, so the lead is not lost if WhatsApp is never sent */
-      const qs = new URLSearchParams(location.search), ref = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer.replace(/^https?:\/\//, '').split('/')[0] : '';
+      const qs = new URLSearchParams(adQuery()), ref = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer.replace(/^https?:\/\//, '').split('/')[0] : '';
       const from = qs.get('utm_source') || (qs.get('ttclid') ? 'TikTok' : qs.get('gclid') ? 'Google' : qs.get('fbclid') ? 'Facebook / Instagram' : '') || ref || 'direct';
       const own = { 1631600053: fd.get('name'), 1246227114: fd.get('phone'), 182302302: { sell: '出售 Sell', let: '出租 Rent out', both: '都可以 Either' }[fd.get('want')], 650108100: fd.get('type'), 954668882: fd.get('area'), 1811812042: fd.get('note') || '', 1242311646: from + (qs.get('utm_campaign') ? ' · ' + qs.get('utm_campaign') : '') + (zh ? ' (中文)' : ' (EN)') };
       const body = new URLSearchParams(); Object.keys(own).forEach((k) => body.append('entry.' + k, own[k]));
